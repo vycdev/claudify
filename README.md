@@ -323,7 +323,6 @@ npm ci
 npm run dev      # watch mode
 npm run build    # compile
 npm test         # build and run the complete test suite
-npm run eval:conversation # replay conversational failures against the configured Claude model
 npm start        # run
 ```
 
@@ -349,6 +348,17 @@ npx @modelcontextprotocol/inspector
 
 In the Inspector, select **Streamable HTTP** and connect to
 `http://127.0.0.1:3100/mcp` (or your configured `MCP_PORT`).
+
+### Live conversation evaluation
+
+With an authenticated Claude CLI on your PATH, run `npm run eval:conversation`
+to replay the conversation fixtures against Claude. The evaluator uses
+`claude-sonnet-5` by default with high effort. Set `CONVERSATION_EVAL_MODEL`
+in the command environment to select a different model.
+
+```bash
+CONVERSATION_EVAL_MODEL=claude-haiku-4-5 npm run eval:conversation
+```
 
 ### Morpheus MCP Client
 
