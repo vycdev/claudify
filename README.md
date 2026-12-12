@@ -331,14 +331,6 @@ because its helper ships without execute permission. With Python 3 and the
 Xcode Command Line Tools installed, run `npm_config_build_from_source=true npm ci`
 to build it locally. [Upstream node-pty issue](https://github.com/microsoft/node-pty/issues/850)
 
-If the macOS temporary directory goes through a symlink, use its physical path
-for the tests. Storage fixtures inherit `TMPDIR`, and storage checks reject
-symlinked directory components.
-
-```bash
-TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)" npm test
-```
-
 Test with the MCP Inspector:
 ```bash
 npm start
