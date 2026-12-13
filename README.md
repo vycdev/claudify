@@ -18,6 +18,13 @@ Claude is sandboxed — it can only search the web and read/write its own messag
    - Send Messages
    - Read Message History
 
+   In the Discord Developer Portal, open your application’s **Bot** settings
+   and enable **Message Content Intent** under **Privileged Gateway Intents**.
+   Claudify requests this intent at startup to read `!ask` commands and channel
+   context. If Discord closes the connection with code `4014`, check that the
+   intent is enabled and that Discord has approved it if your app requires
+   approval. [Discord Gateway documentation](https://docs.discord.com/developers/events/gateway#privileged-intents)
+
 2. Set your environment variables in `docker-compose.yml`:
    - `DISCORD_TOKEN` — your bot token
    - `REQUIRED_ROLE_ID` — Discord role ID that can use the bot (leave empty to allow everyone)
