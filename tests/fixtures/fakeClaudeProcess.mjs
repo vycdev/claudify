@@ -22,5 +22,8 @@ if (process.env.CLAUDIFY_PROCESS_TEST_EMIT_TRACE === "1") {
     })}\n`);
     process.stderr.write("partial diagnostic\n");
 }
-fs.writeFileSync(pidPath, String(process.pid));
+// The parent treats the file's existence as the signal that the PID is ready.
+const pendingPidPath = `${pidPath}.tmp`;
+fs.writeFileSync(pendingPidPath, String(process.pid));
+fs.renameSync(pendingPidPath, pidPath);
 setInterval(() => {}, 60_000);
