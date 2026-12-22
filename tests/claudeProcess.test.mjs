@@ -76,7 +76,12 @@ test("terminates a timed-out Claude process", async (t) => {
         if (resultSettled) await result;
         assert.fail("Fake Claude CLI did not start within 2 seconds");
     }
-    childPid = Number(fs.readFileSync(pidPath, "utf8"));
+    const publishedPid = Number(fs.readFileSync(pidPath, "utf8"));
+    assert.ok(
+        Number.isSafeInteger(publishedPid) && publishedPid > 0,
+        "Fake Claude CLI did not publish a valid PID",
+    );
+    childPid = publishedPid;
 
     t.mock.timers.tick(120_000);
     await Promise.resolve();
