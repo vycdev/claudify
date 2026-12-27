@@ -14,9 +14,13 @@ Claude is sandboxed — it can only search the web and read/write its own messag
 ## Setup (Docker)
 
 1. Create a Discord bot and invite it to your server with these permissions:
-   - Read Messages/View Channels
+   - View Channels
    - Send Messages
    - Read Message History
+   - Send Messages in Threads if you want Claudify to reply in threads. Check
+     that the bot has this permission in the parent channel. [Discord thread permissions](https://docs.discord.com/developers/topics/permissions#inherited-permissions-threads)
+   - Add Reactions if you want Claudify to react with an emoji that isn't already
+     on the message. [Discord reaction permissions](https://docs.discord.com/developers/resources/message#create-reaction)
 
    In the Discord Developer Portal, open your application’s **Bot** settings
    and enable **Message Content Intent** under **Privileged Gateway Intents**.
